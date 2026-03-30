@@ -1,82 +1,76 @@
-import { motion } from 'framer-motion'
+import './Services.css'
 
-const services = [
+const bullets = [
+  'patterns in how you think, feel, and respond',
+  'your relationship with your work and identity',
+  'the emotions that come up when you create (or avoid creating)',
+  'underlying fears, pressure, or expectations',
+  'the gap between who you are and who you feel you need to be',
+]
+
+const approachCards = [
   {
-    id: '01',
-    title: 'Consulting',
-    desc: 'High-level advisory for complex structural and organizational shifts.',
-    icon: 'architecture',
-    subtitle: 'Elite advisory',
+    id: 'who',
+    title: "Who it's for",
+    body: "Creatives in the entertainment space who want a reflective partner — not a clinician — to navigate identity, pressure, and performance.",
+    list: ['Models, actors, musicians, filmmakers', 'Creators, writers, directors, producers', 'Anyone building a public-facing creative life'],
   },
   {
-    id: '02',
-    title: 'Strategy',
-    desc: 'Defining the long-term vision with surgical precision and market insight.',
-    icon: 'tactic',
-    subtitle: 'Future casting',
-    offset: true,
+    id: 'how',
+    title: 'How I work',
+    body: 'Sessions are collaborative, gentle, and practical. We slow down the noise, map the moments that feel stuck, and design small shifts that create momentum.',
+    list: ['Reflective listening and structured prompts', 'Values and identity mapping', 'Creative rhythm and performance readiness'],
   },
   {
-    id: '03',
-    title: 'Creative',
-    desc: 'Visual narratives that command authority and define industry standards.',
-    icon: 'brush',
-    subtitle: 'Visual soul',
-  },
-  {
-    id: '04',
-    title: 'Business Dev',
-    desc: 'Accelerating growth through strategic partnerships and internal scaling.',
-    icon: 'rocket_launch',
-    subtitle: 'Growth engine',
-    offset: true,
+    id: 'not',
+    title: 'What it is not',
+    body: 'The Scene Within does not provide clinical therapy, diagnosis, or crisis care. If you are seeking medical or psychiatric help, please consult a licensed professional.',
+    list: [],
   },
 ]
 
 export default function Services() {
   return (
-    <section id="services" className="py-32 px-6 md:px-12 max-w-screen-2xl mx-auto">
-      <div className="mb-24 space-y-4">
-        <div className="h-px w-24 bg-primary mb-8 animate-pulse"></div>
-        <h2 className="font-headline text-4xl font-bold uppercase tracking-tighter">
-          Strategic Domains
-        </h2>
-      </div>
+    <>
+      <section className="services-section" id="services" aria-labelledby="services-heading">
+        <div className="layout-container">
+          <div className="services-card">
+            <h2 className="section-heading" id="services-heading">Services</h2>
+            <p className="services-intro">
+              These are not therapy sessions. They are structured, reflective conversations designed
+              for creatives who want to better understand their inner world — especially in relation
+              to their work.
+            </p>
+            <p className="services-subtitle">In a session, we explore:</p>
+            <ul className="services-list" aria-label="Session exploration areas">
+              {bullets.map(b => <li key={b}>{b}</li>)}
+            </ul>
+            <p className="services-note"><strong>This isn't advice-driven.</strong></p>
+            <p className="services-note">
+              It's about helping you see what's actually happening beneath the surface.
+            </p>
+          </div>
+        </div>
+      </section>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {services.map((svc, i) => (
-          <motion.div
-            key={svc.id}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.8, delay: i * 0.1 }}
-            className={`group relative aspect-[4/5] bg-surface-container-low p-10 flex flex-col justify-between overflow-hidden ${
-              svc.offset ? 'md:translate-y-12 bg-surface-container-high' : ''
-            }`}
-          >
-            <div className="absolute inset-0 bg-primary opacity-0 group-hover:opacity-[0.03] transition-opacity duration-700"></div>
-            
-            <div className="z-10 mt-4">
-              <span className="material-symbols-outlined text-4xl text-primary">
-                {svc.icon}
-              </span>
-              <h3 className="font-headline text-2xl font-bold mt-8 mb-4">
-                {svc.title}
-              </h3>
-              <p className="font-body text-on-surface-variant text-sm leading-relaxed">
-                {svc.desc}
-              </p>
-            </div>
-            
-            <div className="z-10 mt-auto">
-              <span className="font-label text-[0.6rem] uppercase tracking-widest text-outline-variant group-hover:text-primary transition-colors">
-                {svc.id} / {svc.subtitle}
-              </span>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-    </section>
+      <section className="approach-section" id="approach" aria-labelledby="approach-heading">
+        <div className="layout-container">
+          <h2 className="visually-hidden" id="approach-heading">Approach</h2>
+          <div className="approach-grid" role="list">
+            {approachCards.map(card => (
+              <div key={card.id} className="approach-card" role="listitem" id={`approach-${card.id}`}>
+                <h3 className="approach-card-title">{card.title}</h3>
+                <p className="approach-card-body">{card.body}</p>
+                {card.list.length > 0 && (
+                  <ul className="approach-card-list">
+                    {card.list.map(item => <li key={item}>{item}</li>)}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

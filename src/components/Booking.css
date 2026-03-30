@@ -1,0 +1,29 @@
+/* ─── Booking Section ────────────────────────────────────────── */
+.booking-section {
+  padding: var(--spacing-xl) 0 var(--spacing-2xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.booking-intro {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-lg);
+  max-width: 500px;
+}
+
+.booking-embed-wrapper {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-white);
+  min-height: 600px;
+}
+
+.booking-disclaimer {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--color-text-subtle);
+  margin-top: var(--spacing-md);
+}

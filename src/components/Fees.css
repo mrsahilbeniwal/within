@@ -1,0 +1,61 @@
+/* ─── Fees Section ───────────────────────────────────────────── */
+.fees-section {
+  padding: var(--spacing-xl) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.fees-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xl);
+}
+
+.fees-list {
+  margin-bottom: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.fees-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid var(--color-border);
+  gap: var(--spacing-lg);
+}
+
+.fees-row:first-child {
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--spacing-md);
+}
+
+.fees-session-name {
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 3px;
+}
+
+.fees-session-desc {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.fees-price {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--color-dark-violet);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fees-note {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--color-text-subtle);
+  font-style: italic;
+}
