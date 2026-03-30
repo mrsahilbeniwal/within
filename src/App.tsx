@@ -1,10 +1,23 @@
+import './index.css'
+import Header from './components/Header'
+import Hero from './components/Hero'
+
 export default function App() {
+  const scrollToBook = () => {
+    document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  const scrollToApproach = () => {
+    document.getElementById('approach')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
-    <main className="layout-container">
-      <header>
-        <h1>The Scene Within</h1>
-        <p>Quiet Room Foundation is active.</p>
-      </header>
-    </main>
+    <>
+      <Header onBookClick={scrollToBook} />
+      <main>
+        <Hero onBookClick={scrollToBook} onLearnMoreClick={scrollToApproach} />
+        {/* Sections to be built in Phase 3 & 4 */}
+      </main>
+    </>
   )
 }
