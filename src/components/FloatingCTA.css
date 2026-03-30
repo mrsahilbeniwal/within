@@ -1,0 +1,42 @@
+/* ─── Floating Mobile CTA ──────────────────────────────────────── */
+.floating-cta-wrapper {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg) calc(var(--spacing-md) + env(safe-area-inset-bottom, 0));
+  background: linear-gradient(to top, var(--color-bg) 70%, rgba(252, 251, 255, 0));
+  z-index: 100;
+  text-align: center;
+}
+
+.floating-cta-btn {
+  width: 100%;
+  max-width: 400px;
+  justify-content: center;
+  box-shadow: 0 -4px 20px rgba(123, 63, 228, 0.15);
+}
+
+@media (max-width: 768px) {
+  .floating-cta-wrapper {
+    display: block;
+    animation: slide-up 0.5s ease-out 0.8s both;
+  }
+  
+  /* Add padding to footer to ensure content isn't covered by sticky bar */
+  .site-footer {
+    padding-bottom: 90px;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

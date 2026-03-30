@@ -1,3 +1,4 @@
+import { useScrollReveal } from '../hooks/useScrollReveal'
 import './FocusAreas.css'
 
 const focuses = [
@@ -10,8 +11,10 @@ const focuses = [
 ]
 
 export default function FocusAreas() {
+  const { ref, isVisible } = useScrollReveal()
+
   return (
-    <section className="focus-section" id="focus" aria-labelledby="focus-heading">
+    <section ref={ref} className={`focus-section reveal ${isVisible ? 'active' : ''}`} id="focus" aria-labelledby="focus-heading">
       <div className="layout-container">
         <h2 className="section-heading" id="focus-heading">Focus Areas</h2>
         <div className="focus-tags" role="list" aria-label="Areas of focus">

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 import Cal, { getCalApi } from '@calcom/embed-react'
 import './Booking.css'
 
@@ -20,8 +21,10 @@ export default function Booking() {
     })()
   }, [])
 
+  const { ref, isVisible } = useScrollReveal()
+
   return (
-    <section className="booking-section" id="book" aria-labelledby="booking-heading">
+    <section ref={ref} className={`booking-section reveal ${isVisible ? 'active' : ''}`} id="book" aria-labelledby="booking-heading">
       <div className="layout-container">
         <h2 className="section-heading" id="booking-heading">Book a Session</h2>
         <p className="booking-intro">

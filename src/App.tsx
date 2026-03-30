@@ -8,6 +8,7 @@ import FAQ from './components/FAQ'
 import Fees from './components/Fees'
 import Booking from './components/Booking'
 import Footer from './components/Footer'
+import FloatingCTA from './components/FloatingCTA'
 
 export default function App() {
   const scrollToBook = () => {
@@ -31,6 +32,7 @@ export default function App() {
         <Booking />
       </main>
       <Footer />
+      <FloatingCTA onClick={scrollToBook} />
     </>
   )
 }

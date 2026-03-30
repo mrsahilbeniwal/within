@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 import './FAQ.css'
 
 const faqs = [
@@ -22,11 +23,12 @@ const faqs = [
 
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(null)
+  const { ref, isVisible } = useScrollReveal()
 
   const toggle = (i: number) => setOpen(open === i ? null : i)
 
   return (
-    <section className="faq-section" id="faq" aria-labelledby="faq-heading">
+    <section ref={ref} className={`faq-section reveal ${isVisible ? 'active' : ''}`} id="faq" aria-labelledby="faq-heading">
       <div className="layout-container">
         <h2 className="section-heading" id="faq-heading">FAQ</h2>
         <dl className="faq-list">

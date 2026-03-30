@@ -1,8 +1,11 @@
+import { useScrollReveal } from '../hooks/useScrollReveal'
 import './About.css'
 
 export default function About() {
+  const { ref, isVisible } = useScrollReveal()
+
   return (
-    <section className="about-section" id="about" aria-labelledby="about-heading">
+    <section ref={ref} className={`about-section reveal ${isVisible ? 'active' : ''}`} id="about" aria-labelledby="about-heading">
       <div className="layout-container">
         <h2 className="section-heading" id="about-heading">About</h2>
         <div className="about-body">

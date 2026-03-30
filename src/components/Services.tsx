@@ -1,3 +1,4 @@
+import { useScrollReveal } from '../hooks/useScrollReveal'
 import './Services.css'
 
 const bullets = [
@@ -30,9 +31,12 @@ const approachCards = [
 ]
 
 export default function Services() {
+  const servicesReveal = useScrollReveal()
+  const approachReveal = useScrollReveal(0.15)
+
   return (
     <>
-      <section className="services-section" id="services" aria-labelledby="services-heading">
+      <section ref={servicesReveal.ref} className={`services-section reveal ${servicesReveal.isVisible ? 'active' : ''}`} id="services" aria-labelledby="services-heading">
         <div className="layout-container">
           <div className="services-card">
             <h2 className="section-heading" id="services-heading">Services</h2>
@@ -53,7 +57,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="approach-section" id="approach" aria-labelledby="approach-heading">
+      <section ref={approachReveal.ref} className={`approach-section reveal ${approachReveal.isVisible ? 'active' : ''}`} id="approach" aria-labelledby="approach-heading">
         <div className="layout-container">
           <h2 className="visually-hidden" id="approach-heading">Approach</h2>
           <div className="approach-grid" role="list">

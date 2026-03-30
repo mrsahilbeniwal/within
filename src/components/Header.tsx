@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import './Header.css'
 
 interface HeaderProps {
@@ -14,6 +15,37 @@ const navLinks = [
 ]
 
 export default function Header({ onBookClick }: HeaderProps) {
+  const [activeId, setActiveId] = useState('')
+
+  useEffect(() => {
+    const handleScroll = () => {
+      // Find all sections we care about
+      const sections = navLinks.map(link => document.querySelector(link.href)) as HTMLElement[]
+      const validSections = sections.filter(Boolean)
+      
+      let currentIdx = -1
+      validSections.forEach((sec, idx) => {
+        const rect = sec.getBoundingClientRect()
+        // If top of section is within upper half of screen
+        if (rect.top <= window.innerHeight * 0.45 && rect.bottom >= window.innerHeight * 0.45) {
+          currentIdx = idx
+        }
+      })
+
+      if (currentIdx !== -1) {
+        setActiveId(navLinks[currentIdx].href.replace('#', ''))
+      } else if (window.scrollY < 100) {
+        // Reset if we are near top
+        setActiveId('')
+      }
+    }
+
+    // Run once on load and on scroll
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   return (
     <header className="site-header">
       <div className="layout-wide header-inner">
@@ -35,11 +67,14 @@ export default function Header({ onBookClick }: HeaderProps) {
         {/* Navigation */}
         <nav className="header-nav" aria-label="Main navigation">
           <ul className="nav-links" role="list">
-            {navLinks.map(link => (
-              <li key={link.label}>
-                <a href={link.href} className="nav-link">{link.label}</a>
-              </li>
-            ))}
+            {navLinks.map(link => {
+              const isActive = activeId === link.href.replace('#', '')
+              return (
+                <li key={link.label}>
+                  <a href={link.href} className={`nav-link ${isActive ? 'active' : ''}`}>{link.label}</a>
+                </li>
+              )
+            })}
           </ul>
           <a
             href="#book"

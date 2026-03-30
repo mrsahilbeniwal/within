@@ -1,3 +1,4 @@
+import { useScrollReveal } from '../hooks/useScrollReveal'
 import './Fees.css'
 
 const sessions = [
@@ -14,8 +15,10 @@ const sessions = [
 ]
 
 export default function Fees() {
+  const { ref, isVisible } = useScrollReveal()
+
   return (
-    <section className="fees-section" id="fees" aria-labelledby="fees-heading">
+    <section ref={ref} className={`fees-section reveal ${isVisible ? 'active' : ''}`} id="fees" aria-labelledby="fees-heading">
       <div className="layout-container">
         <div className="fees-card">
           <h2 className="section-heading" id="fees-heading">Session Fees</h2>
