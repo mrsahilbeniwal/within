@@ -1,6 +1,25 @@
+import { useEffect } from 'react'
+import Cal, { getCalApi } from '@calcom/embed-react'
 import './Booking.css'
 
 export default function Booking() {
+  useEffect(() => {
+    // Initialise Cal.com embed and apply theme tokens
+    ;(async () => {
+      const cal = await getCalApi({ namespace: 'consultation-non-therapy' })
+      cal('ui', {
+        theme: 'light',
+        hideEventTypeDetails: false,
+        layout: 'month_view',
+        styles: {
+          branding: {
+            brandColor: '#7B3FE4',
+          },
+        },
+      })
+    })()
+  }, [])
+
   return (
     <section className="booking-section" id="book" aria-labelledby="booking-heading">
       <div className="layout-container">
@@ -9,18 +28,14 @@ export default function Booking() {
           Share a little about your current creative season, and we'll find a time that works.
         </p>
 
-        {/* Cal.com embed — inline widget */}
-        <div
-          className="booking-embed-wrapper"
-          aria-label="Booking calendar"
-        >
-          {/* Cal.com inline embed */}
-          <div
-            id="cal-booking-embed"
-            data-cal-link="thescenewithin/session"
-            data-cal-namespace="session"
-            data-cal-config='{"layout":"month_view"}'
-            style={{ width: '100%', height: '600px', overflow: 'hidden' }}
+        <div className="booking-embed-wrapper" aria-label="Booking calendar">
+          <Cal
+            namespace="consultation-non-therapy"
+            calLink="sahil-beniwal/consultation-non-therapy"
+            style={{ width: '100%', height: '100%', overflow: 'scroll' }}
+            config={{
+              layout: 'month_view',
+            }}
           />
         </div>
 

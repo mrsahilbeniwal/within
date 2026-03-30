@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import './index.css'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -11,20 +10,6 @@ import Booking from './components/Booking'
 import Footer from './components/Footer'
 
 export default function App() {
-  useEffect(() => {
-    // Load Cal.com embed script
-    const script = document.createElement('script')
-    script.src = 'https://app.cal.com/embed/embed.js'
-    script.async = true
-    script.dataset.calOrigin = 'https://app.cal.com'
-    script.dataset.calConfig = JSON.stringify({ origin: 'https://app.cal.com' })
-    document.body.appendChild(script)
-
-    return () => {
-      document.body.removeChild(script)
-    }
-  }, [])
-
   const scrollToBook = () => {
     document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' })
   }
